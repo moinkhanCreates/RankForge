@@ -11,7 +11,14 @@ import leaderboardRoutes from "./routes/leaderboardroutes";
 dotenv.config();
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://rankforge.vercel.app", // update after Step 6 gives you the real URL
+    ],
+  })
+);
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
